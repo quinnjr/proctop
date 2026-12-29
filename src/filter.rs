@@ -29,10 +29,7 @@ impl Filter {
         {
             return false;
         }
-        if !self.query.is_empty() && !matches_query(row, needle, pid) {
-            return false;
-        }
-        true
+        self.query.is_empty() || matches_query(row, needle, pid)
     }
 }
 

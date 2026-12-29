@@ -31,13 +31,15 @@ fn table(rows: Vec<ProcRow>, selection: Selection, height: u16) -> TestTerminal 
     TestTerminal::new(
         100,
         height + 2,
-        element!(ProcessTable(
-            rows: Shared::new(rows),
-            selection: selection,
-            height: height,
-            sort: SortKey::Cpu,
-            palette: Palette::default(),
-        )),
+        element!(
+            ProcessTable(
+                rows: Shared::new(rows),
+                selection: selection,
+                height: height,
+                sort: SortKey::Cpu,
+                palette: Palette::default(),
+            )
+        ),
     )
     .expect("should render")
 }
